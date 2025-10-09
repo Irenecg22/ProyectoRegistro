@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.proyectoregistro.ui.theme.ProyectoRegistroTheme
@@ -33,8 +34,16 @@ class Registro : ComponentActivity() {
     }
 }
 
+
+
+
 @Composable
 fun PantallaRegistro(modifier: Modifier = Modifier) {
+
+
+
+        var text by remember { mutableStateOf(TextFieldValue("")) }
+
 
     val context = LocalContext.current
     var nickname by remember {
@@ -54,7 +63,7 @@ fun PantallaRegistro(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        TextField(
+        OutlinedTextField(
             value = nickname,
             onValueChange = { nickname = it },
             label = { Text("Nickname") }
@@ -63,7 +72,7 @@ fun PantallaRegistro(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(10.dp))
 
 
-        TextField(
+        OutlinedTextField(
             value = email,
             onValueChange = { email = it },
             label = { Text("Email") }
@@ -72,7 +81,7 @@ fun PantallaRegistro(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(10.dp))
 
 
-        TextField(
+        OutlinedTextField(
             value = password,
             onValueChange = { password = it },
             label = { Text("Contraseña") }
@@ -114,9 +123,9 @@ fun PantallaRegistro(modifier: Modifier = Modifier) {
 
                     Toast.makeText(context, "Registro correcto", Toast.LENGTH_SHORT).show()
 
-                    // Volvemos al inicio de sesión
-                    //val intent = Intent(context, Login::class.java)
-                   // context.startActivity(intent)
+
+                    val intent = Intent(context, Login::class.java)
+                    context.startActivity(intent)
                 }
             }
         }) {
@@ -127,12 +136,13 @@ fun PantallaRegistro(modifier: Modifier = Modifier) {
 
 
         Button(onClick = {
-            //val intent = Intent(context, Login::class.java)
-           // context.startActivity(intent)
+            val intent = Intent(context, Login::class.java)
+            context.startActivity(intent)
         }) {
             Text("Volver inicio de sesión")
         }
     }
+
 }
 
 @Preview(showBackground = true)

@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -19,24 +20,24 @@ import com.example.proyectoregistro.ui.theme.ProyectoRegistroTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Esta línea hace que la app se vea de borde a borde en la pantalla
+
         enableEdgeToEdge()
 
-        // Llamamos al contenido de la app (usando Compose)
+
         super.onCreate(savedInstanceState)
         setContent {
             ProyectoRegistroTheme {
-                // Scaffold = estructura básica para la pantalla (con márgenes seguros)
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     PantallaInicio(
                         modifier = Modifier.padding(innerPadding),
                         onLoginClick = {
-                            // Cuando pulsamos el botón, pasamos a la pantalla de login
-                          //  val intent = Intent(this, LoginActivity::class.java)
+
+                           val intent = Intent(this, Login::class.java)
                             startActivity(intent)
                         },
                         onRegisterClick = {
-                            // Cuando pulsamos el texto, vamos al registro
+
                            val intent = Intent(this, Registro::class.java)
                             startActivity(intent)
                         }
@@ -90,6 +91,7 @@ fun PantallaInicio(
         }
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable
